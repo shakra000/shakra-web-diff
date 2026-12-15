@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changed? Compare two texts · Shakra</title>
+<meta name="description" content="Paste two versions of a text and see exactly what changed, line by line and word by word, in English or Arabic. Runs in your browser, nothing is uploaded.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M11 8h11l-4 8 4 8H11l4-8z' fill='%23ff2f4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="wordmark" href="https://github.com/shakra000/shakra-web-diff">
+    <span class="mark">SHAKRA</span><span class="slash">/</span>
+  </a>
+  <p class="tag">Free coding &amp; cyber security lessons · تعلّم البرمجة والأمن السيبراني مجاناً</p>
+</header>
+
+<main>
+  <h1>What changed?</h1>
+  <p class="lede">Paste the old version and the new version of any text: a CV, an assignment, a paragraph, in English or Arabic. You get every line that was added, removed or rewritten, with the changed words marked. Nothing is uploaded.</p>
+
+  <section class="card inputs">
+    <div class="pane">
+      <label class="field-label" for="old-text">Before</label>
+      <textarea id="old-text" spellcheck="false" dir="auto" placeholder="Paste the old version here"></textarea>
+    </div>
+    <div class="pane">
+      <label class="field-label" for="new-text">After</label>
+      <textarea id="new-text" spellcheck="false" dir="auto" placeholder="Paste the new version here"></textarea>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips">
+        <button type="button" class="chip" id="ignore-case" aria-pressed="false">Ignore case</button>
+        <button type="button" class="chip" id="ignore-spaces" aria-pressed="false">Ignore spacing</button>
+      </div>
+      <div class="chips">
+        <button type="button" class="ghost small" id="sample">Try it with sample text</button>
+        <button type="button" class="ghost small" id="clear">Clear</button>
+      </div>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section id="results" class="card results" hidden>
+    <div class="result-head">
+      <p id="summary" class="summary"></p>
+      <div class="legend">
+        <span class="legend-item added">added</span>
+        <span class="legend-item removed">removed</span>
+        <span class="legend-item changed">changed words</span>
+      </div>
+    </div>
+    <div class="diff" id="diff" role="table" aria-label="Differences between the two texts"></div>
+  </section>
+
+  <p class="note">Two lines are compared as written. Turn on "Ignore spacing" when a text was only re-wrapped, and "Ignore case" when only the capital letters moved. Long texts are capped at 3000 lines a side so the page stays fast.</p>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/shakra000">Shakra</a> · MIT licence · No tracking, no network calls.</p>
+</footer>
+
+<script src="diff.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
