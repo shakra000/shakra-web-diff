@@ -1,4 +1,8 @@
-# What changed?
+# diff — compare two texts and see what changed
+
+Compare two texts side by side, line by line and word by word, in the browser. No upload and no account.
+
+Live page: **https://shakra000.github.io/shakra-web-diff/**
 
 > **بالعربية:** صفحة تقارن نسختين من أي نص وتُظهر ما تغيّر سطراً بسطر وكلمة بكلمة، بالعربية أو الإنجليزية، وكل شيء يجري داخل المتصفح.
 
